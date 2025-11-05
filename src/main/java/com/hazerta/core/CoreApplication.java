@@ -7,6 +7,8 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
+import java.util.Arrays;
+
 @SpringBootApplication
 public class CoreApplication implements CommandLineRunner {
     @Autowired
@@ -22,6 +24,14 @@ public class CoreApplication implements CommandLineRunner {
     @Qualifier("jefe")
     private Empleado empleado;
 
+    @Autowired
+    @Qualifier("ivaSuperReducido")
+    private Impuesto impuesto;
+
+    @Autowired
+    private Factura factura;
+
+
 	public static void main(String[] args) {
 		SpringApplication.run(CoreApplication.class, args);
 	}
@@ -34,5 +44,9 @@ public class CoreApplication implements CommandLineRunner {
         System.out.println(seguro.repararCoche(new Coche(1,"marca","modelo")));
         */
         System.out.println(empleado.getInforme());
+        factura.setListProducto(Arrays.asList(new Producto("peras", 2.22)));
+        factura.setImpuesto(impuesto);
+        System.out.println(factura.getImpuesto());
+
     }
 }
